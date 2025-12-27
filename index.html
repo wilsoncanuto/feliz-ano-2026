@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Feliz Ano Novo 2026</title>
+
+<style>
+/* Reset */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:Inter,Arial,Helvetica,sans-serif;
+  background:#000814;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* CANVASES */
+#fireworksCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#snowCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+
+/* MARCA D'ÁGUA 2026 (com brilho + espelho) */
+.watermark{
+  position:fixed;
+  left:50%;
+  top:-40vh;
+  transform:translateX(-50%);
+  font-size:clamp(44px,10vw,140px);
+  font-weight:900;
+  color:#fff;
+  opacity:0.12;
+  z-index:6;
+  white-space:nowrap;
+  animation:fall 10s linear infinite, shine 4s linear infinite;
+}
+@keyframes fall{
+  0%{opacity:0; top:-40vh; transform:translateX(-50%) rotate(-6deg)}
+  10%{opacity:0.13}
+  50%{top:42vh; transform:translateX(-50%) rotate(4deg)}
+  100%{opacity:0; top:120vh; transform:translateX(-50%) rotate(12deg)}
+}
+@keyframes shine{
+  0%{text-shadow:none}
+  50%{text-shadow:0 0 24px #fff, 0 0 48px #8be}
+  100%{text-shadow:none}
+}
+.watermark::after{
+  content:"2026 — Jesus Cristo";
+  position:absolute;
+  left:0; top:100%;
+  width:100%;
+  transform:scaleY(-1);
+  color:#fff;
+  opacity:0.14;
+  filter:blur(3px);
+}
+
+/* Nomes animados (Jesus Cristo) */
+.jesus{
+  position:fixed;
+  font-weight:700;
+  color:#fff;
+  opacity:0.18;
+  z-index:4;
+  white-space:nowrap;
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  0%{transform:translateY(100vh) translateX(-50%) scale(.9); opacity:0}
+  20%{opacity:0.22}
+  100%{transform:translateY(-30vh) translateX(-50%) scale(1.12); opacity:0}
+}
+
+/* BOTÕES (menu, musica, love) */
+.controls{
+  position:fixed;
+  right:18px;
+  top:14px;
+  display:flex;
+  gap:10px;
+  z-index:8;
+}
+.icon-btn{
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.08);
+  padding:10px 12px;
+  border-radius:10px;
+  cursor:pointer;
+  backdrop-filter:blur(6px);
+  color:#fff;
+  font-weight:700;
+  box-shadow:0 0 10px rgba(255,255,255,0.03);
+  transition:transform .18s ease, box-shadow .18s;
+}
+.icon-btn:hover{transform:translateY(-4px); box-shadow:0 6px 24px rgba(0,200,255,0.08)}
+
+/* BOTÃO FLUTUANTE "Jesus te ama" */
+.btn-love{
+  position:fixed;
+  bottom:95px;
+  right:20px;
+  background:linear-gradient(135deg,#ff3860,#e81640);
+  padding:12px 18px;
+  border:none;
+  border-radius:40px;
+  color:#fff;
+  font-size:15px;
+  cursor:pointer;
+  z-index:8;
+  box-shadow:0 10px 30px rgba(255,60,120,0.18);
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+
+/* MENU LATERAL (abre/fecha) */
+.menu-btn{
+  position:fixed;
+  bottom:25px;
+  left:25px;
+  width:56px;height:56px;border-radius:14px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.12);
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;cursor:pointer;z-index:7;backdrop-filter:blur(6px);
+  transition:box-shadow .3s; box-shadow: 0 0 12px rgba(0,150,255,0.08);
+}
+.menu-btn:hover{box-shadow:0 0 22px rgba(0,200,255,0.18)}
+.side-menu{
+  position:fixed;top:0;left:-280px;width:260px;height:100%;
+  background:rgba(0,0,0,0.72);backdrop-filter:blur(6px);padding:36px 18px;
+  border-right:1px solid rgba(255,255,255,0.06);transition:left .35s ease;z-index:7;
+}
+.side-menu.open{left:0}
+.side-menu h3{font-size:20px;margin-bottom:18px}
+.side-menu a{display:block;padding:12px;border-radius:8px;color:#fff;text-decoration:none;margin-bottom:8px;background:rgba(255,255,255,0.03)}
+.side-menu a:hover{background:rgba(255,255,255,0.12)}
+
+/* CONTAGEM REGRESSIVA ANIMADA */
+.count-area{
+  position:fixed;left:50%;transform:translateX(-50%);top:18px;z-index:6;
+  background:rgba(0,0,0,0.45);padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);
+  backdrop-filter:blur(6px);font-weight:700;
+}
+.count-item{display:inline-block;margin:0 8px;text-align:center;min-width:60px}
+.count-number{font-size:18px;display:block;transition:transform .28s ease}
+.count-number.pulse{transform:scale(1.22);color:#ffd700; text-shadow:0 0 18px #ffd700}
+.count-label{font-size:11px;opacity:0.8}
+
+/* CONTEÚDO */
+.main{position:relative;z-index:5;padding:90px 20px 140px 20px;max-width:980px;margin:0 auto}
+.hero{min-height:48vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.hero h1{font-size:clamp(28px,6vw,56px);margin-bottom:8px}
+.box{background:rgba(255,255,255,0.03);padding:18px;border-radius:12px;margin:18px 0;backdrop-filter:blur(4px)}
+.verse-text{font-size:18px;opacity:0.95;transition:opacity .25s, transform .25s}
+
+/* RESPONSIVO */
+@media(max-width:720px){
+  .count-item{min-width:44px}
+  .menu-btn{left:14px;bottom:20px}
+  .btn-love{right:12px;bottom:80px}
+}
+</style>
+</head>
+<body>
+
+<!-- CANVASES -->
+<canvas id="fireworksCanvas"></canvas>
+<canvas id="snowCanvas"></canvas>
+
+<!-- MARCA D'ÁGUA -->
+<div class="watermark" id="watermarkText">2026 — Jesus Cristo</div>
+
+<!-- JESUS NAMES (vários, com delays) -->
+<div class="jesus" style="left:12%; animation-duration:9s; animation-delay:0s">Jesus Cristo</div>
+<div class="jesus" style="left:32%; animation-duration:11s; animation-delay:2s">Jesus Cristo</div>
+<div class="jesus" style="left:52%; animation-duration:10s; animation-delay:1s">Jesus Cristo</div>
+<div class="jesus" style="left:72%; animation-duration:12s; animation-delay:3s">Jesus Cristo</div>
+<div class="jesus" style="left:88%; animation-duration:14s; animation-delay:5s">Jesus Cristo</div>
+
+<!-- CONTROLES -->
+<div class="controls">
+  <button id="musicBtn" class="icon-btn" title="Música de fundo">🔊 Off</button>
+  <button id="muteSfxBtn" class="icon-btn" title="Ativar/Desativar sons de fogos">💥 SFX On</button>
+</div>
+
+<!-- CONTAGEM REGRESSIVA -->
+<div class="count-area" id="countdown">
+  <span class="count-item"><span id="cd-days" class="count-number">0</span><span class="count-label">dias</span></span>
+  <span class="count-item"><span id="cd-hours" class="count-number">0</span><span class="count-label">horas</span></span>
+  <span class="count-item"><span id="cd-mins" class="count-number">0</span><span class="count-label">min</span></span>
+  <span class="count-item"><span id="cd-secs" class="count-number">0</span><span class="count-label">seg</span></span>
+</div>
+
+<!-- MENU LATERAL E BOTÕES -->
+<div class="menu-btn" id="menuBtn">☰</div>
+<div class="side-menu" id="sideMenu">
+  <h3>✨ Ano Novo 2026</h3>
+  <a href="#inicio">Início</a>
+  <a href="#verso" id="versoBtn">Verso do Ano</a>
+  <a href="#mensagem">Mensagem Bíblica</a>
+  <a href="#contato">Contato</a>
+</div>
+
+<!-- BOTÃO JESUS TE AMA -->
+<button class="btn-love" id="loveBtn">Jesus te ama ❤️</button>
+
+<!-- CONTEÚDO PRINCIPAL -->
+<div class="main">
+  <section id="inicio" class="hero box">
+    <h1>Feliz Ano Novo 2026</h1>
+    <p class="verse-text" id="verseMain">“Porque eu sei os planos que tenho para vocês…” — Jeremias 29:11</p>
+  </section>
+
+  <section id="mensagem" class="box">
+    <h2>Mensagem Bíblica</h2>
+    <p>Que o Senhor renove sua esperança, força e fé para 2026.</p>
+  </section>
+
+  <section id="verso" class="box">
+    <h2>Verso do Ano</h2>
+    <p id="versoTexto" class="verse-text">Clique em "Verso do Ano" no menu para gerar um versículo.</p>
+  </section>
+
+  <section id="contato" class="box">
+    <h2>Contato</h2>  
+    <p>Tel: (11) 9200-75447 - Wilson & Cleide</p>
+    <p>wcwilson215@gmail.com</p>
+  </section>
+</div>
+
+<footer style="text-align:center; padding:18px; z-index:6; position:relative">© 2026 — Jesus Cristo te abençoe!</footer>
+
+<!-- AUDIOS (background + sfx variants) -->
+<audio id="bgMusic" loop preload="auto" src="audio/Faz Um Milagre em Mim.mp3"></audio>
+
+<!-- SFX (diversos sons de fogos realistas) -->
+<!-- Usei arquivos públicos; se preferir eu troco -->
+<audio id="sfx1" preload="auto" src="audio/fogo.mp3"></audio>
+<audio id="sfx2" preload="auto" src="audio/fogo1.mp3"></audio>
+<audio id="sfx3" preload="auto" src="audio/fogo2.mp3"></audio>
+
+<script>
+/* ============================
+   Configurações e elementos
+   ============================ */
+const menuBtn = document.getElementById('menuBtn');
+const sideMenu = document.getElementById('sideMenu');
+const menuOpenClass = 'open';
+const musicBtn = document.getElementById('musicBtn');
+const bgMusic = document.getElementById('bgMusic');
+const muteSfxBtn = document.getElementById('muteSfxBtn');
+let sfxEnabled = true;
+
+/* Versos aleatórios */
+const versos = [
+  "“O Senhor é meu pastor e nada me faltará.” — Salmos 23:1",
+  "“Tudo posso naquele que me fortalece.” — Filipenses 4:13",
+  "“Entrega o teu caminho ao Senhor; confia nele.” — Salmos 37:5",
+  "“Deus é o nosso refúgio e fortaleza.” — Salmos 46:1",
+  "“O Senhor é a minha luz e a minha salvação.” — Salmos 27:1",
+  "“Bem-aventurados os que confiam no Senhor.” — Salmos 2:12",
+  "“Aquele que habita no esconderijo do Altíssimo...” — Salmos 91:1",
+  "“Porque eu sei os pensamentos que penso de vós... pensamentos de paz.” — Jeremias 29:11"
+];
+
+/* =========
+   MENU LATERAL
+   ========= */
+menuBtn.addEventListener('click', ()=>{
+  sideMenu.classList.toggle(menuOpenClass);
+});
+
+/* Fecha menu ao clicar fora (touch/click no conteúdo) */
+document.addEventListener('click', (e)=>{
+  if(!sideMenu.contains(e.target) && !menuBtn.contains(e.target)){
+    sideMenu.classList.remove(menuOpenClass);
+  }
+});
+
+/* =========
+   MÚSICA DE FUNDO (ON/OFF)
+   ========= */
+let musicOn = false;
+musicBtn.addEventListener('click', ()=>{
+  musicOn = !musicOn;
+  if(musicOn){
+    // tenta tocar (alguns navegadores exigem interação do usuário, aqui já é via clique)
+    bgMusic.volume = 0.45;
+    bgMusic.play().catch(()=>{ /* autoplay bloqueado */ });
+    musicBtn.textContent = '🔊 On';
+    musicBtn.style.boxShadow = '0 6px 20px rgba(0,200,255,0.14)';
+  } else {
+    bgMusic.pause();
+    musicBtn.textContent = '🔊 Off';
+    musicBtn.style.boxShadow = '';
+  }
+});
+
+/* Mudo SFX */
+muteSfxBtn.addEventListener('click', ()=>{
+  sfxEnabled = !sfxEnabled;
+  muteSfxBtn.textContent = sfxEnabled ? '💥 SFX On' : '🔕 SFX Off';
+});
+
+/* Botão "Jesus te ama" */
+document.getElementById('loveBtn').addEventListener('click', ()=>{
+  alert('Jesus te ama! 🙏❤');
+});
+
+/* Versos aleatórios ao clicar no link do menu */
+document.getElementById('versoBtn').addEventListener('click', (e)=>{
+  e.preventDefault();
+  const v = versos[Math.floor(Math.random()*versos.length)];
+  const el = document.getElementById('versoTexto');
+  el.style.opacity = 0;
+  el.style.transform = 'translateY(6px)';
+  setTimeout(()=>{ el.textContent = v; el.style.opacity = 1; el.style.transform = 'translateY(0)'; }, 180);
+});
+
+/* ============================
+   CONTAGEM REGRESSIVA ANIMADA
+   ============================ */
+const cdDays = document.getElementById('cd-days');
+const cdHours = document.getElementById('cd-hours');
+const cdMins = document.getElementById('cd-mins');
+const cdSecs = document.getElementById('cd-secs');
+
+function pad(n){ return n.toString().padStart(2,'0'); }
+
+function tickAndPulse(el, value){
+  if(el.textContent !== String(value)){
+    el.textContent = String(value);
+    el.classList.add('pulse');
+    setTimeout(()=>el.classList.remove('pulse'), 380);
+  }
+}
+
+function updateCountdown(){
+  const now = new Date();
+  const target = new Date('2026-01-01T00:00:00');
+  let diff = Math.max(0, target - now);
+
+  const days = Math.floor(diff / (1000*60*60*24));
+  diff -= days * (1000*60*60*24);
+  const hours = Math.floor(diff / (1000*60*60));
+  diff -= hours * (1000*60*60);
+  const mins = Math.floor(diff / (1000*60));
+  diff -= mins * (1000*60);
+  const secs = Math.floor(diff / 1000);
+
+  tickAndPulse(cdDays, days);
+  tickAndPulse(cdHours, pad(hours));
+  tickAndPulse(cdMins, pad(mins));
+  tickAndPulse(cdSecs, pad(secs));
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* ============================
+   FOGOS + SONS REALISTAS
+   ============================ */
+(function(){
+  const canvas = document.getElementById('fireworksCanvas');
+  const ctx = canvas.getContext('2d');
+  const sfx = [document.getElementById('sfx1'), document.getElementById('sfx2'), document.getElementById('sfx3')];
+
+  let W = canvas.width = innerWidth;
+  let H = canvas.height = innerHeight;
+  window.addEventListener('resize', ()=>{ W = canvas.width = innerWidth; H = canvas.height = innerHeight; });
+
+  const rnd=(a,b)=>Math.random()*(b-a)+a;
+
+  class Particle{
+    constructor(x,y,color){
+      this.x=x; this.y=y;
+      const speed = rnd(1.6,6.6);
+      const angle = rnd(0, Math.PI*2);
+      this.vx = Math.cos(angle)*speed;
+      this.vy = Math.sin(angle)*speed;
+      this.alpha = 1;
+      this.size = rnd(1.2,3.8);
+      this.color = color;
+      this.decay = rnd(0.01,0.03);
+    }
+    update(){
+      this.vy += 0.04; // gravidade
+      this.x += this.vx;
+      this.y += this.vy;
+      this.alpha -= this.decay;
+    }
+    draw(){
+      ctx.globalAlpha = Math.max(this.alpha,0);
+      ctx.beginPath();
+      ctx.fillStyle = this.color;
+      ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  class Firework{
+    constructor(){
+      this.x = rnd(80, W-80);
+      this.y = H;
+      this.tx = rnd(80, W-80);
+      this.ty = rnd(H*0.12, H*0.45);
+      this.vx = (this.tx - this.x)/28;
+      this.vy = (this.ty - this.y)/28;
+      this.exploded = false;
+      this.color = `hsl(${~~rnd(0,360)}, 90%, 60%)`;
+      this.particles = [];
+    }
+    update(){
+      if(!this.exploded){
+        this.x += this.vx;
+        this.y += this.vy;
+        // quando chega perto, explode
+        if(Math.abs(this.x - this.tx) < 6 && Math.abs(this.y - this.ty) < 6){
+          this.exploded = true;
+          this.explode();
+          // play random sfx se habilitado
+          if(sfxEnabled){
+            const snd = sfx[Math.floor(Math.random()*sfx.length)];
+            try{ snd.currentTime = 0; snd.volume = 0.45; snd.play(); }catch(e){}
+          }
+        }
+      }
+      this.particles.forEach(p=>p.update());
+      this.particles = this.particles.filter(p=>p.alpha > 0);
+    }
+    explode(){
+      const n = ~~rnd(30,90);
+      for(let i=0;i<n;i++){
+        this.particles.push(new Particle(this.tx, this.ty, this.color));
+      }
+    }
+    draw(){
+      if(!this.exploded){
+        ctx.beginPath();
+        ctx.fillStyle = this.color;
+        ctx.arc(this.x, this.y, 2.6, 0, Math.PI*2);
+        ctx.fill();
+      }
+      this.particles.forEach(p=>p.draw());
+    }
+  }
+
+  const fireworks = [];
+  function loop(){
+    requestAnimationFrame(loop);
+    // efeito rastro leve
+    ctx.fillStyle = 'rgba(0,0,0,0.2)';
+    ctx.fillRect(0,0,W,H);
+
+    // nova chance de criar
+    if(Math.random() < 0.065) fireworks.push(new Firework());
+
+    for(let i=fireworks.length-1;i>=0;i--){
+      fireworks[i].update();
+      fireworks[i].draw();
+      if(fireworks[i].exploded && fireworks[i].particles.length === 0) fireworks.splice(i,1);
+    }
+  }
+  loop();
+})();
+
+/* ============================
+   NEVE (simples, leve e performática)
+   ============================ */
+(function(){
+  const canvas = document.getElementById('snowCanvas');
+  const ctx = canvas.getContext('2d');
+  let W = canvas.width = innerWidth;
+  let H = canvas.height = innerHeight;
+  window.addEventListener('resize', ()=>{ W = canvas.width = innerWidth; H = canvas.height = innerHeight; });
+
+  const flakes = [];
+  const maxFlakes = Math.min(120, Math.floor((W/40))); // ajusta com largura
+
+  function createFlake(){
+    return {
+      x: Math.random()*W,
+      y: -10 - Math.random()*H,
+      r: Math.random()*3 + 1.2,
+      vx: (Math.random()-0.5)*0.6,
+      vy: Math.random()*1.2 + 0.4,
+      o: Math.random()*0.6 + 0.2
+    };
+  }
+  for(let i=0;i<maxFlakes;i++) flakes.push(createFlake());
+
+  function draw(){
+    requestAnimationFrame(draw);
+    ctx.clearRect(0,0,W,H);
+    for(let f of flakes){
+      f.x += f.vx;
+      f.y += f.vy;
+      if(f.y > H + 10){ // reset
+        f.x = Math.random()*W;
+        f.y = -10;
+      }
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(255,255,255,${f.o})`;
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+      ctx.fill();
+    }
+  }
+  draw();
+})();
+
+/* ============================
+   Acessibilidade: prevenir autoplay indesejado
+   ============================ */
+// alguns navegadores bloqueiam autoplay; música é ligada via botão "musicBtn"
+
+</script>
+</body>
+</html>
